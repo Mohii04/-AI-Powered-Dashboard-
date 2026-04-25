@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Dashboard</title>
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated Background Shapes -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header glass-panel">
+            <div class="logo">
+                <i class="ph-fill ph-chart-pie-slice"></i> DataSense AI
+            </div>
+            <div class="avatar">
+                <i class="ph-fill ph-user"></i>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Upload Section -->
+                <div class="upload-card glass-panel">
+                    <h3><i class="ph ph-cloud-arrow-up"></i> Data Source</h3>
+                    <p class="subtitle">Upload CSV or Excel file</p>
+                    
+                    <div class="upload-area" id="dropZone">
+                        <i class="ph ph-file-csv" style="font-size: 48px; color: var(--primary); margin-bottom: 12px; display: block;"></i>
+                        <p><span>Click to upload</span> or drag and drop</p>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                    </div>
+                    
+                    <button id="uploadBtn" class="btn-primary">
+                        <i class="ph ph-magnifying-glass"></i> Analyze Data
+                    </button>
+                    
+                    <div id="uploadStatus" class="status-msg hidden"></div>
+                </div>
+
+                <!-- AI Insights Section -->
+                <div class="ai-insight-card glass-panel">
+                    <h3><i class="ph ph-magic-wand"></i> AI Insights</h3>
+                    <p class="subtitle">Powered by Gemma</p>
+                    
+                    <button id="insightsBtn" onclick="getInsights()" class="btn-secondary">
+                        <i class="ph ph-lightbulb"></i> Generate Insights
+                    </button>
+                    
+                    <div id="aiResponse" class="ai-box">
+                        <span class="placeholder-text">Upload data and click generate to see AI insights...</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon">
+                            <i class="ph ph-rows"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Total Rows</p>
+                            <h2 id="rows">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon">
+                            <i class="ph ph-columns"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Total Columns</p>
+                            <h2 id="columns">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon">
+                            <i class="ph ph-warning-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Missing Values</p>
+                            <h2 id="missing">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-grid">
+                    <div class="chart-container glass-panel">
+                        <h3>Distribution Overview</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container glass-panel">
+                        <h3>Trend Analysis</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat Section -->
+                <div class="chat-section glass-panel">
+                    <h3><i class="ph ph-chat-circle-text"></i> Ask AI about your data</h3>
+                    <div class="chat-interface">
+                        <div class="input-group">
+                            <input type="text" id="questionInput" placeholder="e.g. What is the average value in column X?">
+                            <button onclick="askAI()" class="btn-icon">
+                                <i class="ph ph-paper-plane-right"></i>
+                            </button>
+                        </div>
+                        <div id="aiAnswer" class="ai-box hidden"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
